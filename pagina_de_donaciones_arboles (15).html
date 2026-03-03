@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fundación Futuro Verde & Digital</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #0a1f1c, #123c2a, #1a237e);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      overflow-x: hidden;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(15px);
+      border-radius: 25px;
+      padding: 50px 35px;
+      max-width: 550px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.5);
+      animation: fadeIn 1.2s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h1 {
+      font-size: 2rem;
+      margin-bottom: 10px;
+      background: linear-gradient(90deg, #66bb6a, #42a5f5);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .subtitle {
+      font-size: 1rem;
+      opacity: 0.9;
+      margin-bottom: 30px;
+    }
+
+    .section {
+      margin-bottom: 30px;
+      padding: 15px;
+      border-radius: 15px;
+      background: rgba(255, 255, 255, 0.05);
+      transition: 0.3s;
+    }
+
+    .section:hover {
+      transform: scale(1.03);
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .section strong {
+      font-size: 1.1rem;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    ul {
+      text-align: left;
+      font-size: 0.9rem;
+      margin-top: 10px;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    .donation-box {
+      background: linear-gradient(135deg, rgba(66,165,245,0.2), rgba(102,187,106,0.2));
+      padding: 25px;
+      border-radius: 20px;
+      margin-top: 25px;
+      box-shadow: 0 15px 30px rgba(0,0,0,0.4);
+    }
+
+    .alias {
+      font-size: 1.2rem;
+      font-weight: bold;
+      margin-top: 10px;
+      color: #64b5f6;
+    }
+
+    button {
+      background: linear-gradient(135deg, #42a5f5, #66bb6a);
+      color: white;
+      border: none;
+      padding: 14px 30px;
+      font-size: 1rem;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: 0.3s;
+      margin-top: 15px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+    }
+
+    button:hover {
+      transform: scale(1.08);
+    }
+
+    .footer {
+      margin-top: 25px;
+      font-size: 0.85rem;
+      opacity: 0.8;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>🌍 Futuro Verde & Digital 🛡️</h1>
+    <p class="subtitle">Unimos la protección del planeta con la seguridad en el mundo digital</p>
+
+    <div class="section">
+      <strong>🌳 Campaña Ambiental</strong>
+      Promovemos la reforestación y la conciencia ecológica juvenil.
+      <ul>
+        <li>🌱 Educación ambiental</li>
+        <li>🌎 Reforestación simbólica</li>
+        <li>♻️ Acciones sustentables</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <strong>📱 Seguridad Digital</strong>
+      Enseñamos a prevenir virus, malware y estafas online.
+      <ul>
+        <li>🔐 Protección de datos</li>
+        <li>⚠️ Prevención de phishing</li>
+        <li>🎓 Educación tecnológica responsable</li>
+      </ul>
+    </div>
+
+    <div class="donation-box">
+      <h2>💙 Apoyá nuestras campañas</h2>
+      <p>Colaborá mediante transferencia bancaria:</p>
+      <div class="alias">Alias: boquitta.mp 💙</div>
+      <button onclick="alert('Gracias por apoyar un futuro más verde y seguro 💙🌱')">Confirmar apoyo</button>
+    </div>
+
+    <div class="footer">
+      Proyecto educativo juvenil · Sin fines de lucro
+    </div>
+  </div>
+  <canvas id="particles" style="position:fixed;top:0;left:0;width:100%;height:100%;z-index:-1;pointer-events:none;"></canvas>
+
+  <script>
+    const canvas = document.getElementById('particles');
+    const ctx = canvas.getContext('2d');
+
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    let particlesArray = [];
+
+    class Particle {
+      constructor() {
+        this.x = Math.random() * canvas.width;
+        this.y = Math.random() * canvas.height;
+        this.size = Math.random() * 3 + 1;
+        this.speedY = Math.random() * 0.5 + 0.2;
+      }
+      update() {
+        this.y += this.speedY;
+        if (this.y > canvas.height) {
+          this.y = 0;
+          this.x = Math.random() * canvas.width;
+        }
+      }
+      draw() {
+        ctx.fillStyle = 'rgba(100, 181, 246, 0.7)';
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    function init() {
+      particlesArray = [];
+      for (let i = 0; i < 80; i++) {
+        particlesArray.push(new Particle());
+      }
+    }
+
+    function animate() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particlesArray.forEach(p => {
+        p.update();
+        p.draw();
+      });
+      requestAnimationFrame(animate);
+    }
+
+    init();
+    animate();
+
+    window.addEventListener('resize', () => {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      init();
+    });
+  </script>
+</body>
+</html>
